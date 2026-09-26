@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --color-bg-deep: #080A09;
+  --color-bg-base: #0D100F;
+  --color-bg-surface: #121614;
+  --color-bg-elevated: #18201C;
+  
+  /* Electric Acid Lime / Chartreuse Palette from Reference Image */
+  --color-lime-vibrant: #D4F82A;
+  --color-lime-bright: #CCFF00;
+  --color-lime-neon: #D2FC00;
+  --color-lime-mid: #B8E600;
+  --color-lime-dark: #8BAE00;
+  
+  /* Cool Metallic Titanium & Slate Palette */
+  --color-titanium-light: #E4E8ED;
+  --color-titanium: #BAC2CC;
+  --color-titanium-dark: #58616D;
+  --color-graphite: #22272E;
+  
+  --color-text-main: #F5F7FA;
+  --color-text-muted: #8E9895;
+  --color-text-dim: #545E5B;
+  --color-text-black: #0A0D0C;
+}
+
+:root {
+  --bg-deep: #080A09;
+  --bg-base: #0D100F;
+  --bg-surface: #121614;
+  --bg-elevated: #18201C;
+
+  --lime-vibrant: #D4F82A;
+  --lime-bright: #CCFF00;
+  --lime-dark: #8BAE00;
+
+  --titanium-light: #E4E8ED;
+  --titanium: #BAC2CC;
+  --graphite: #22272E;
+
+  --text-primary: #F5F7FA;
+  --text-secondary: #8E9895;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-prominent: rgba(212, 248, 42, 0.25);
+  --glass-surface: rgba(18, 22, 20, 0.70);
+}
+
+/* Custom technical scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080A09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1C2420;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4F82A;
+}
+
+/* Technical dot-matrix background matching reference image */
+body {
+  background-color: #080A09;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+.bg-dot-matrix {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.25px, transparent 1.25px);
+}
+
+.bg-dot-matrix-dense {
+  background-size: 16px 16px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.25px, transparent 1.25px);
+}
+
+.bg-cross-grid {
+  background-size: 52px 52px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Marketplace Card Gradients from Reference Image */
+.card-gradient-lime {
+  background: radial-gradient(circle at 85% 15%, #E5FF4D 0%, #D4F82A 35%, #B8E600 75%, #92B800 100%);
+  color: #0A0D0C;
+}
+
+.card-gradient-titanium {
+  background: radial-gradient(circle at 80% 20%, #B8BFC8 0%, #7A8491 40%, #383F49 80%, #1E232B 100%);
+  color: #F5F7FA;
+}
+
+/* Cinematic Button Interactive Styles */
+.btn-cinematic {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease;
+  will-change: transform, box-shadow;
+}
+
+.btn-cinematic:hover {
+  transform: translateY(-1.5px) scale(1.015);
+  box-shadow: 0 10px 25px -5px rgba(212, 248, 42, 0.25);
+}
+
+.btn-cinematic:active {
+  transform: translateY(0.5px) scale(0.965);
+  transition-duration: 0.1s;
+}
+
+/* Button click wave ripple effect */
+@keyframes cinematic-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.animate-cinematic-ripple {
+  animation: cinematic-ripple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Perspective space helper */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}

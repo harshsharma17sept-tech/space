@@ -1,0 +1,6 @@
+{
+  "name": "AssureOne",
+  "description": "Everything you own. Assured. Keep your purchases, warranties, documents and claims organized in one place with AI bill extraction and claim assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
