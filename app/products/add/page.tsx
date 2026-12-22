@@ -411,7 +411,7 @@ export default function AddProductPage() {
                 Drop your invoice here
               </h2>
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                Upload a purchase invoice or receipt and AssureOne will identify your product and track its warranty automatically.
+                Upload or drag & drop any purchase invoice or paper receipt. Uneven angles, wrinkles, or tilted camera photos are automatically normalized.
               </p>
             </div>
 

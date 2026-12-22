@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import AssureOneLogo from './AssureOneLogo';
 
 export default function Footer() {
   return (
@@ -10,10 +11,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="col-span-2">
-            <Link href="/" className="flex items-center space-x-2.5">
-              <span className="text-base font-extrabold tracking-tight text-[#F5F7FA]">
-                Assure<span className="text-[#D4F82A]">One</span>
-              </span>
+            <Link href="/" className="inline-block">
+              <AssureOneLogo size="md" variant="full" showTagline />
             </Link>
             <p className="mt-3 text-xs text-[#8E9895] max-w-sm leading-relaxed">
               Everything you own. Assured. Keep your purchase bills, warranties, serial numbers, and

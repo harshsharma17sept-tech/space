@@ -17,6 +17,7 @@ import {
 import { useAssureStore } from '@/lib/assure-store';
 import GlobalSearchModal from './GlobalSearchModal';
 import CinematicButton from './CinematicButton';
+import AssureOneLogo from './AssureOneLogo';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -41,12 +42,10 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 w-full bg-[#080A09]/75 backdrop-blur-2xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between backdrop-blur-md bg-white/[0.02] border-x border-b border-white/[0.04] shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)]">
-          {/* Left: Brand Identity */}
+          {/* Left: Brand Identity with Reframed Reference Logo */}
           <div className="flex items-center space-x-8">
-            <Link href="/" className="flex items-center space-x-2 group">
-              <span className="text-lg font-extrabold tracking-tight text-[#F5F7FA] font-sans">
-                Assure<span className="text-[#D4F82A]">One</span>
-              </span>
+            <Link href="/" className="flex items-center group py-1">
+              <AssureOneLogo size="md" variant="full" />
             </Link>
 
             {/* Desktop Navigation Links */}

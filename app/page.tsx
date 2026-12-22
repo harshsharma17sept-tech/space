@@ -20,6 +20,7 @@ import {
 import CinematicButton from '@/components/CinematicButton';
 import RoundGlassDashboardSection from '@/components/RoundGlassDashboardSection';
 import InstantImageExtractor from '@/components/InstantImageExtractor';
+import AssureOneLogo from '@/components/AssureOneLogo';
 import { useAssureStore } from '@/lib/assure-store';
 import { formatCurrency, formatDateShort } from '@/lib/date-utils';
 
@@ -59,10 +60,15 @@ export default function HomePage() {
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[450px] rounded-full blur-[150px] bg-gradient-to-tr from-[#D4F82A]/15 via-[#B8E600]/5 to-transparent pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center space-y-6">
+          {/* Reframed Brand Emblem & Motto from Reference Image */}
+          <div className="p-2 sm:p-2.5 px-4 sm:px-5 rounded-2xl bg-white/[0.03] backdrop-blur-xl border border-white/[0.1] shadow-lg mb-2">
+            <AssureOneLogo size="lg" variant="full" showTagline />
+          </div>
+
           {/* Headline */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#F5F7FA] leading-[1.08] font-sans">
             Everything you own.<br />
-            <span className="text-[#D4F82A]">Assured.</span>
+            <span className="text-[#3B82F6]">Assured.</span>
           </h1>
 
           {/* Supporting Copy */}
@@ -487,11 +493,8 @@ export default function HomePage() {
       {/* 6. FAQ ACCORDION */}
       <section className="py-20 border-b border-white/[0.08] bg-[#0A0E0D]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-[#D4F82A] font-bold">
-              FREQUENTLY ASKED QUESTIONS
-            </span>
-            <h2 className="text-3xl font-extrabold text-[#F5F7FA]">
+          <div className="text-center">
+            <h2 className="text-3xl font-extrabold text-[#F5F7FA] tracking-tight">
               Clear answers on warranties & privacy
             </h2>
           </div>

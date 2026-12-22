@@ -17,6 +17,8 @@ export interface ExtractedInvoicePayload {
   warrantyDuration: string | null;
   warrantyStartDate: string | null;
   warrantyEndDate: string | null;
+  rawTranscript?: string | null;
+  itemsSummary?: string | null;
 }
 
 export async function POST(req: NextRequest) {
@@ -44,8 +46,13 @@ export async function POST(req: NextRequest) {
       },
     });
 
-    const systemInstruction = `You are AssureOne's specialized invoice and bill extraction engine.
-Analyze purchase invoices, receipts, and order documents with absolute fidelity.
+    const systemInstruction = `You are AssureOne's specialized invoice and bill optical extraction engine.
+Analyze purchase invoices, receipts, and order documents with absolute fidelity, specifically handling real-world uneven documents:
+- Unevenly folded, crumpled, or wrinkled receipts
+- Photos taken at tilted angles, perspective skews, or uneven lighting
+- Thermal receipts with faint or faded printing
+- Invoices with multiple columns, tables, headers, and barcodes
+
 Extract ONLY information actually visible or reliably inferable from the document.
 Do not invent missing fields.
 Every unavailable field must be: null.
@@ -60,12 +67,11 @@ If warranty duration is NOT printed or specified on the invoice:
 Do NOT assume "electronics usually have 1 year warranty."
 Do NOT invent warranty dates.
 
-Purchase date format:
-- Must be YYYY-MM-DD format if date is found, else null.
-- purchasePrice must be a number without currency symbols or commas, else null.
-- currency must be ISO currency code like INR, USD, EUR, GBP, or standard symbol, else null.`;
+Provide both:
+1. Structured metadata fields (brand, productName, model, price, dates, seller, warranty)
+2. rawTranscript: The complete line-by-line optical text transcript transcribed directly from the uneven bill or receipt document.`;
 
-    const promptText = `Analyze this purchase invoice or receipt document. Extract all available product, store, price, and warranty details into the structured JSON schema. Remember: if any field is not printed or visible in the invoice, return null for that field.`;
+    const promptText = `Analyze this purchase invoice or receipt document (even if uneven, wrinkled, skewed, tilted, or a mobile camera photo). Extract all available product, store, price, and warranty details into structured JSON, and include a full line-by-line raw text transcript of the visible text in rawTranscript.`;
 
     const parts: any[] = [];
 
@@ -75,8 +81,8 @@ Purchase date format:
       parts.push({
         inlineData: {
           mimeType: mimeType || 'image/jpeg',
-          data: cleanBase64,
         },
+        data: cleanBase64,
       });
     }
 
@@ -106,6 +112,8 @@ Purchase date format:
             warrantyDuration: { type: Type.STRING, description: 'Warranty duration explicitly stated on bill e.g. "1 Year", "2 Years", or null if not printed' },
             warrantyStartDate: { type: Type.STRING, description: 'Warranty start date in YYYY-MM-DD if explicitly printed, or null' },
             warrantyEndDate: { type: Type.STRING, description: 'Warranty end date in YYYY-MM-DD if explicitly printed, or null' },
+            rawTranscript: { type: Type.STRING, description: 'Full verbatim text transcript read line-by-line from the invoice, preserving layout' },
+            itemsSummary: { type: Type.STRING, description: 'Summary of line items, item description, and taxes' },
           },
         },
       },
@@ -156,6 +164,25 @@ function getSimulatedInvoiceData(sampleType?: string): ExtractedInvoicePayload {
       warrantyDuration: '1 Year',
       warrantyStartDate: '2026-01-12',
       warrantyEndDate: '2027-01-11',
+      rawTranscript: `TAX INVOICE / CASH MEMO
+----------------------------------------
+Sold By: Appario Retail Pvt. Ltd.
+GSTIN: 27AABCA1234F1ZP
+Order ID: 402-9812491-9218201
+Invoice No: INV-402-9812491-01
+Invoice Date: 12-01-2026
+
+ITEM DETAILS:
+1x Sony WH-1000XM5 Wireless Noise Cancelling Headphones (Black)
+Model: WH1000XM5/B | Serial No: S01-9201948-B
+HSN: 85183000 | Taxable Value: ₹29,652.54
+IGST 18%: ₹5,337.46
+TOTAL AMOUNT PAID: ₹34,990.00
+
+WARRANTY STATEMENT:
+1 Year Manufacturer Limited Warranty from Sony India Pvt Ltd.
+Original purchase receipt required for all service claims.`,
+      itemsSummary: '1x Sony WH-1000XM5 (Black) + 18% IGST',
     };
   }
 
